@@ -75,12 +75,12 @@ assert_eq() {
 }
 # assert_contains <haystack> <needle> <description>
 assert_contains() {
-    if printf '%s' "$1" | grep -qF -- "$2"; then pass "$3"
+    if grep -qF -- "$2" <<<"$1"; then pass "$3"
     else fail "$3" "output did not contain: $2"; fi
 }
 # assert_not_contains <haystack> <needle> <description>
 assert_not_contains() {
-    if printf '%s' "$1" | grep -qF -- "$2"; then fail "$3" "output unexpectedly contained: $2"
+    if grep -qF -- "$2" <<<"$1"; then fail "$3" "output unexpectedly contained: $2"
     else pass "$3"; fi
 }
 # assert_file_exists <path> <description>
@@ -464,7 +464,7 @@ else
     assert_file_exists "${B}/status.json" "run-stages: writes status file"
     status="$(jq -r '.status' "${B}/status.json" 2>/dev/null)"
     assert_eq "${status}" "success" "run-stages: status file reports success"
-    if find "${DEST1}/gitpreserver-backups" -name '*.git' -maxdepth 4 -type d 2>/dev/null | grep -q .; then
+    if [[ -n "$(find "${DEST1}/gitpreserver-backups" -name '*.git' -maxdepth 4 -type d 2>/dev/null)" ]]; then
         pass "run-stages: mirrored repo(s) synced to local destination"
     else
         fail "run-stages: mirrored repo(s) synced to local destination" "no .git dirs found under dest"

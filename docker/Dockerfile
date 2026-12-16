@@ -147,7 +147,9 @@ LABEL org.opencontainers.image.title="GitPreserver" \
 
 # Runtime-only dependencies. curl/unzip stay in the builder stage and are not
 # shipped, shrinking the runtime image and attack surface.
+# Upgrade first: the base image lags behind Debian's security updates.
 RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends \
       bash \
       ca-certificates \

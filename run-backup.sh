@@ -165,7 +165,7 @@ run_pipeline() {
     # releases don't accept `--quiet` on `build` (they error with
     # "unknown flag: --quiet"). Probe for support and fall back to a normal
     # build so the pipeline runs everywhere.
-    if "${COMPOSE[@]}" build --help 2>/dev/null | grep -q -- '--quiet'; then
+    if [[ "$("${COMPOSE[@]}" build --help 2>/dev/null)" == *--quiet* ]]; then
         "${COMPOSE[@]}" build --quiet
     else
         "${COMPOSE[@]}" build
