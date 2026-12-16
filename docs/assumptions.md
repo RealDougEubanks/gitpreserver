@@ -182,7 +182,7 @@ Each entry uses the format:
 
 ## Dockerfile tool versions are pinned to real, upstream-verified SHA256 checksums
 
-**Assumption:** The Dockerfile pins ghorg 1.11.11, gh 2.94.0, rclone 1.74.3, and supercronic 0.2.46 (latest stable as of 2026-06-12), each with genuine per-architecture SHA256 checksums. rclone/gh/ghorg hashes come from upstream release checksum files (`SHA256SUMS`, `checksums.txt`); supercronic publishes no checksum file, so its two hashes were computed directly from the released `supercronic-linux-amd64`/`-arm64` binaries. When bumping any version, refresh its two SHA256 ARGs from the same sources — the `sha256sum --check --strict` steps enforce them at build time.
+**Assumption:** The Dockerfile pins ghorg 1.11.18, gh 2.107.0, rclone 1.76.1, and supercronic 0.2.52 (latest stable as of 2026-12-16), each with genuine per-architecture SHA256 checksums. rclone/gh/ghorg hashes come from upstream release checksum files (`SHA256SUMS`, `checksums.txt`); supercronic publishes no checksum file, so its two hashes were computed directly from the released `supercronic-linux-amd64`/`-arm64` binaries. When bumping any version, refresh its two SHA256 ARGs from the same sources — the `sha256sum --check --strict` steps enforce them at build time.
 
 **Why:** Pinning a verified checksum is the protection against a tampered or swapped download. The earlier revision shipped `REPLACE_WITH_REAL_SHA256` placeholders because the values could not be obtained offline; they have since been resolved from authoritative upstream sources (reading exact bytes, not transcribed), so the build now succeeds against real artifacts.
 

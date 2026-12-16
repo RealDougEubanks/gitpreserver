@@ -157,3 +157,33 @@ CVE-2026-56860
 # connect as TLS clients to known remotes; they do not accept untrusted inbound
 # TLS connections.
 CVE-2026-56862
+# ---------------------------------------------------------------------------
+# Go CVEs in upstream-prebuilt binaries: 30-day acceptance, 2026-12-16 scan
+# ---------------------------------------------------------------------------
+# Found in ghorg 1.11.18, gh 2.107.0, rclone 1.76.1 and supercronic 0.2.52.
+# ghorg, rclone and supercronic had no newer release on 2026-12-16. gh 2.108.0,
+# published that day, moves to golang.org/x/net 0.64.0; the other three still
+# need these entries. Accepted by @dougeubanks on 2026-12-16 for 30 days.
+#
+# Trivy stops honoring each entry on its exp: date, and the scan fails again
+# until the tools are updated or the risk is reviewed. Seven of the eight are
+# denial of service: the worst case is a slow or failed backup run.
+#
+# gomarkdown/markdown (ghorg): panic while rendering Markdown with a short URL.
+CVE-2026-102941 exp:2027-01-15
+# golang.org/x/net/html (ghorg): high CPU while parsing crafted HTML.
+CVE-2026-78661 exp:2027-01-15
+# HTTP/2 (ghorg): a malicious server can cause high CPU with SETTINGS frames.
+CVE-2026-78669 exp:2027-01-15
+# IDNA (gh, ghorg, rclone, supercronic): high CPU on a long, invalid hostname.
+CVE-2026-97044 exp:2027-01-15
+# ReverseProxy (gh, ghorg, rclone, supercronic): high CPU from many trailers.
+CVE-2026-97047 exp:2027-01-15
+# Media type parsing (ghorg, supercronic): high memory use from crafted headers.
+CVE-2026-97048 exp:2027-01-15
+# mime/multipart (ghorg, supercronic): high memory use from padded headers.
+CVE-2026-97049 exp:2027-01-15
+# net/http (ghorg, supercronic): the one disclosure issue. An https:// proxy
+# could read HTTPS requests if the client also sends plain HTTP to the same
+# host. Do not run this image behind an https:// proxy until this is fixed.
+CVE-2026-97053 exp:2027-01-15

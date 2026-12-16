@@ -32,23 +32,23 @@ FROM debian:bookworm-slim AS builder
 # pipefail catches mid-pipeline failures in `curl | tar` style installs below.
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# Pinned tool versions (rclone bumped to 1.75.0 on 2026-09-09 for CVE-2026-71309).
-ARG GHORG_VERSION=1.11.11
-ARG GH_VERSION=2.94.0
-ARG RCLONE_VERSION=1.75.0
-ARG SUPERCRONIC_VERSION=0.2.46
+# Pinned tool versions (all four bumped on 2026-12-16 for CVEs in the bundled Go binaries).
+ARG GHORG_VERSION=1.11.18
+ARG GH_VERSION=2.107.0
+ARG RCLONE_VERSION=1.76.1
+ARG SUPERCRONIC_VERSION=0.2.52
 
 # SHA256 checksums per architecture, from upstream release checksum files
 # (supercronic hashes computed from the released binaries — it ships none).
 # Refresh these whenever a version ARG above changes.
-ARG SUPERCRONIC_SHA256_AMD64=5adff01c5a797663948e656d2b61d10932369ee437eb5cb54fa872b2960f222b
-ARG SUPERCRONIC_SHA256_ARM64=c0576a8eb092e3f79108ed0a2155a25c7766af78456e5a6070e54757ef513bfe
-ARG RCLONE_SHA256_AMD64=aa2804e08f48250e71009c727124b6341cd0288465804a9a09d14663cabafbaa
-ARG RCLONE_SHA256_ARM64=d0ad88ba4c8e285b7c9efa591e0ab643280a91741e13c27f3a9c0957ccfa5203
-ARG GH_SHA256_AMD64=a757f1ba6db18f4de8cbadb244843a5f89bc75b5e7c6fc127d2bd77fbd12ed62
-ARG GH_SHA256_ARM64=705a23b70b0f1b7ba4c302fdcef392ce3edaacfa7ce8e85e4d93d72ea800a538
-ARG GHORG_SHA256_AMD64=3f479d2e6d376114ddb0a24af4774d2f28eb6a735f5d9f3a2d1847df61d85752
-ARG GHORG_SHA256_ARM64=4c7452fdf81730187579359f6a621139252e4fe5c11f2083b850d514c7f0b310
+ARG SUPERCRONIC_SHA256_AMD64=e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f
+ARG SUPERCRONIC_SHA256_ARM64=24b5a952bd025cb4d49f900b9c68e3d7c525e155296b08457cb9bc6514be2a1d
+ARG RCLONE_SHA256_AMD64=76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31
+ARG RCLONE_SHA256_ARM64=3eef4b7ed3f71f9d8c37ab63939caafb35f61441819bb91c53b4ce5c1181c698
+ARG GH_SHA256_AMD64=3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270
+ARG GH_SHA256_ARM64=2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f
+ARG GHORG_SHA256_AMD64=1fd5ff435f551485b1cf2ab8776d0468e5ef90170e1b56a287e12e28b2a23405
+ARG GHORG_SHA256_ARM64=0b4172863153be0377a4ca75b7839a2cb62f52f499e123e6a9d829145815c27d
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -130,10 +130,10 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Re-declare versions for the LABEL below (build args do not cross stages).
 # Keep in sync with the builder-stage version ARGs above.
-ARG GHORG_VERSION=1.11.11
-ARG GH_VERSION=2.94.0
-ARG RCLONE_VERSION=1.75.0
-ARG SUPERCRONIC_VERSION=0.2.46
+ARG GHORG_VERSION=1.11.18
+ARG GH_VERSION=2.107.0
+ARG RCLONE_VERSION=1.76.1
+ARG SUPERCRONIC_VERSION=0.2.52
 ARG PUID=1000
 ARG PGID=1000
 
@@ -147,7 +147,9 @@ LABEL org.opencontainers.image.title="GitPreserver" \
 
 # Runtime-only dependencies. curl/unzip stay in the builder stage and are not
 # shipped, shrinking the runtime image and attack surface.
+# Upgrade first: the base image lags behind Debian's security updates.
 RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends \
       bash \
       ca-certificates \

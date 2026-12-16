@@ -9,6 +9,10 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+- Updated the bundled tools to their latest releases for CVEs in the Go code compiled into them: ghorg 1.11.18, gh 2.107.0, rclone 1.76.1, supercronic 0.2.52.
+- The runtime image installs Debian's pending security updates when it is built.
+
 ---
 
 ## [2.1.1] — 2026-07-01
